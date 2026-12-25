@@ -1,6 +1,6 @@
 baseURL: https://nerozud.github.io
 
-languageCode: en
+locale: en
 title: "Marcel's Website"
 
 # Use Hugo modules to add theme
@@ -21,13 +21,13 @@ module:
 # For any more details, you can check the official documentation: https://gohugo.io/content-management/multilingual/
 languages:
   en:
-    languageCode: en
-    languageName: English
+    locale: en
+    label: English
     title: "Marcel's Website"
     weight: 1
   # bn:
-  #   languageCode: bn
-  #   languageName: বাংলা
+  #   locale: bn
+  #   label: বাংলা
   #   title: জনের ব্লগ
   #   weight: 2
 # default language for the content
