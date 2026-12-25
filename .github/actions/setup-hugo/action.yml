@@ -10,7 +10,8 @@ runs:
 
     - uses: peaceiris/actions-hugo@v3.0.0
       with:
-        hugo-version: "0.173.1"
+        hugo-version: "0.169.0"
+        extended: true
 
     - name: Install Dart Sass
       shell: bash
