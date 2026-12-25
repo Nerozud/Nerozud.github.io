@@ -1,6 +1,8 @@
 name: "Theme Update"
 
 on:
+  push:
+    branches: [fix/toha-theme-build]
   schedule:
     - cron: "0 0 * * *"
 
@@ -9,18 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4.1.1
-        with:
-          ref: main
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 24
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3.0.0
         with:
-          hugo-version: "latest"
+          hugo-version: "0.169.0"
           extended: true
 
       - name: Update hugo modules
@@ -45,6 +45,7 @@ jobs:
           rm -rf public/
 
       - name: Create Pull Request
+        if: github.event_name == 'schedule'
         uses: peter-evans/create-pull-request@v7
         with:
           base: main
