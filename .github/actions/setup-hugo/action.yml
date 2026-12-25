@@ -1,0 +1,21 @@
+name: Set up Hugo build tools
+description: Use the same Node, Hugo and Dart Sass versions for updates, checks and deployment.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24
+        package-manager-cache: false
+
+    - uses: peaceiris/actions-hugo@v3.0.0
+      with:
+        hugo-version: "0.173.1"
+
+    - name: Install Dart Sass
+      shell: bash
+      env:
+        DART_SASS_VERSION: 1.89.2
+      run: |
+        curl -fsSL "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz" | tar -xz -C "$RUNNER_TEMP"
+        echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
