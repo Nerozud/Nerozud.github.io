@@ -52,6 +52,7 @@ jobs:
             go.sum
             package.json
             package-lock.json
-            packages/hugoautogen/
+            packages/hugoautogen/hugo_packagemeta.json
+            packages/hugoautogen/package.json
           title: Update theme
           labels: automerge
